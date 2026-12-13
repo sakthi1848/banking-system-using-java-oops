@@ -2,8 +2,9 @@
 
 An object-oriented Java banking application using an abstract `Account` hierarchy and `HashMap` lookup for fast account transactions.
 
-## 🔗 Repository & Quick Links
+## 🚀 Live Demo & Repository
 
+- **Live URL:** https://sakthi1848.github.io/banking-system-using-java-oops/
 - **Repository:** https://github.com/sakthi1848/banking-system-using-java-oops
 - **Main Source File:** [Main.java](https://github.com/sakthi1848/banking-system-using-java-oops/blob/main/Main.java)
 - **Author Profile:** https://github.com/sakthi1848
@@ -19,11 +20,16 @@ An object-oriented Java banking application using an abstract `Account` hierarch
 | # | File | Language | Description |
 | --- | --- | --- | --- |
 | 1 | [Main.java](https://github.com/sakthi1848/banking-system-using-java-oops/blob/main/Main.java) | Java | Account abstraction, SavingsAccount, and interactive menu |
+| 2 | [index.html](https://github.com/sakthi1848/banking-system-using-java-oops/blob/main/index.html) | HTML5 / CSS3 / JS | Interactive browser demo & simulator |
 
 ## 🛠️ Repository Structure
 
 ```text
 banking-system-using-java-oops/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── index.html
 ├── Main.java
 └── README.md
 ```
@@ -42,6 +48,11 @@ java Main
 - Java
 - OOP (Polymorphism & Abstraction)
 - HashMap
+
+## ⚙️ Deployment
+
+- **Entry Point (`index.html`):** Interactive web simulation served at https://sakthi1848.github.io/banking-system-using-java-oops/
+- **GitHub Pages Workflow (`.github/workflows/deploy.yml`):** Automatically deploys the static web demo to GitHub Pages on every push to `main`.
 
 ## 👤 Author
 

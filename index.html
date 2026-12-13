@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banking System (Java OOP) — Sakthivel S</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: rgba(15, 23, 42, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --warn: #f59e0b;
+      --input: #090e1a;
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --card: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #64748b;
+      --input: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px; margin: 0 auto; padding: 0.9rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .badge {
+      padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      color: var(--accent); font-family: "JetBrains Mono", monospace;
+    }
+    .nav-links { display: flex; gap: 0.55rem; align-items: center; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; color: var(--text); background: rgba(148,163,184,0.08);
+      border: 1px solid var(--border); cursor: pointer; font-family: inherit;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    main { max-width: 1120px; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
+    .hero { margin-bottom: 1.5rem; }
+    .hero h1 { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); margin-top: 0.35rem; font-size: 0.96rem; }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.25rem; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.25rem; box-shadow: 0 14px 32px -18px rgba(0,0,0,0.6);
+    }
+    .card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; }
+    label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select, textarea {
+      width: 100%; padding: 0.6rem 0.75rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--input); color: var(--text); font-family: inherit; font-size: 0.9rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .btn-row { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 0.85rem; }
+    button.btn {
+      padding: 0.6rem 1rem; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(148,163,184,0.1); color: var(--text); font-family: inherit; font-size: 0.86rem;
+      font-weight: 700; cursor: pointer; transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    button.btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    button.btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    button.btn.success { background: var(--success); color: #fff; border-color: transparent; }
+    button.btn.danger { background: var(--danger); color: #fff; border-color: transparent; }
+    button.btn.warn { background: var(--warn); color: #111827; border-color: transparent; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+    .stat { padding: 0.8rem; border-radius: 12px; border: 1px solid var(--border); background: rgba(148,163,184,0.05); }
+    .stat .val { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+    .stat .lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 0.6rem 0.55rem; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .console {
+      background: #020617; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 12px; padding: 0.9rem; font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem; line-height: 1.55; min-height: 220px; max-height: 360px;
+      overflow-y: auto; white-space: pre-wrap;
+    }
+    .msg { margin-top: 0.65rem; font-size: 0.86rem; font-weight: 600; min-height: 1.2em; }
+    .ok { color: var(--success); } .err { color: var(--danger); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+    .tag { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+    .empty { color: var(--muted); font-size: 0.88rem; padding: 0.75rem 0; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 1.5rem 1rem 2rem; }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span class="badge">Java OOP</span>
+        <strong>Banking System (Java OOP)</strong>
+      </div>
+      <div class="nav-links">
+        <button type="button" class="pill" id="themeBtn" aria-label="Toggle theme">🌙</button>
+        <a class="pill" href="https://github.com/sakthi1848/banking-system-using-java-oops/blob/main/Main.java" target="_blank" rel="noopener noreferrer">&lt;/&gt; Main.java</a>
+        <a class="pill primary" href="https://github.com/sakthi1848/banking-system-using-java-oops" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Banking System (Java OOP)</h1>
+      <p>HashMap-backed SavingsAccount system with abstract Account class (Create, Deposit, Withdraw, Check Details).</p>
+    </section>
+    
+      <div class="grid">
+        <div class="card">
+          <h2>Create SavingsAccount</h2>
+          <div class="form-grid">
+            <div><label>Account Number</label><input id="accNo" placeholder="e.g. 1001" /></div>
+            <div><label>Holder Name</label><input id="holder" placeholder="e.g. Sakthivel" /></div>
+            <div><label>Initial Deposit (Rs.)</label><input id="initDep" type="number" step="0.01" value="2500" /></div>
+          </div>
+          <div class="btn-row"><button class="btn primary" id="createBtn">Create Account</button></div>
+          <hr class="divider" />
+          <h2>Transactions &amp; Details</h2>
+          <div class="form-grid">
+            <div><label>Account Number</label><input id="txAcc" value="1001" /></div>
+            <div><label>Amount (Rs.)</label><input id="txAmt" type="number" step="0.01" value="500" /></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn success" id="depBtn">Deposit</button>
+            <button class="btn warn" id="witBtn">Withdraw</button>
+            <button class="btn" id="allBtn">Check Details</button>
+          </div>
+          <div id="statusMsg" class="msg"></div>
+          <hr class="divider" />
+          <div id="accountsList"></div>
+        </div>
+        <div class="card">
+          <h2>Java Console Output <button class="btn" onclick="clearConsole()">Clear</button></h2>
+          <div id="consoleOut" class="console"></div>
+        </div>
+      </div>
+  </main>
+
+  <footer>
+    Built by <strong>Sakthivel S</strong> (<a href="https://github.com/sakthi1848" target="_blank" rel="noopener noreferrer">@sakthi1848</a>) •
+    <a href="https://github.com/sakthi1848/banking-system-using-java-oops" target="_blank" rel="noopener noreferrer">Repository</a> •
+    <a href="https://github.com/sakthi1848/banking-system-using-java-oops/blob/main/Main.java" target="_blank" rel="noopener noreferrer">Source: Main.java</a>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("demoTheme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    themeBtn.textContent = savedTheme === "dark" ? "🌙" : "☀️";
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("demoTheme", next);
+      themeBtn.textContent = next === "dark" ? "🌙" : "☀️";
+    });
+    function logConsole(text) {
+      const el = document.getElementById("consoleOut");
+      if (!el) return;
+      el.textContent += (el.textContent ? "\n" : "") + text;
+      el.scrollTop = el.scrollHeight;
+    }
+    function clearConsole() {
+      const el = document.getElementById("consoleOut");
+      if (el) el.textContent = "";
+    }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    
+      const accounts = new Map([
+        ["1001", { accountNumber: "1001", holderName: "Sakthivel S", balance: 2500 }],
+        ["1002", { accountNumber: "1002", holderName: "Karthik R", balance: 4200 }]
+      ]);
+      function setStatus(ok, msg) {
+        const el = document.getElementById("statusMsg");
+        el.textContent = msg;
+        el.className = "msg " + (ok ? "ok" : "err");
+      }
+      function render() {
+        const list = [...accounts.values()];
+        document.getElementById("accountsList").innerHTML = list.length
+          ? '<table><thead><tr><th>Acc No</th><th>Holder</th><th>Balance</th></tr></thead><tbody>' +
+            list.map(a => `<tr><td><span class="tag">${escapeHtml(a.accountNumber)}</span></td><td>${escapeHtml(a.holderName)}</td><td>Rs.${a.balance.toFixed(2)}</td></tr>`).join("") +
+            '</tbody></table>'
+          : '<div class="empty">No accounts available.</div>';
+      }
+      document.getElementById("createBtn").addEventListener("click", () => {
+        const no = document.getElementById("accNo").value.trim();
+        const name = document.getElementById("holder").value.trim();
+        const dep = parseFloat(document.getElementById("initDep").value);
+        if (!no || accounts.has(no)) { logConsole("Invalid or duplicate account number."); return setStatus(false, "Invalid or duplicate account number."); }
+        if (!name || isNaN(dep) || dep < 0) { logConsole("Initial deposit cannot be negative."); return setStatus(false, "Invalid name or negative deposit."); }
+        accounts.set(no, { accountNumber: no, holderName: name, balance: dep });
+        logConsole("Account created successfully.");
+        document.getElementById("txAcc").value = no;
+        document.getElementById("accNo").value = "";
+        document.getElementById("holder").value = "";
+        setStatus(true, "Account " + no + " created."); render();
+      });
+      document.getElementById("depBtn").addEventListener("click", () => {
+        const acc = accounts.get(document.getElementById("txAcc").value.trim());
+        const amt = parseFloat(document.getElementById("txAmt").value);
+        if (!acc) { logConsole("Account not found."); return setStatus(false, "Account not found."); }
+        if (isNaN(amt) || amt <= 0) { logConsole("Deposit amount must be positive."); return setStatus(false, "Deposit amount must be positive."); }
+        acc.balance += amt;
+        const msg = `Deposited Rs.${amt.toFixed(2)} | New Balance: Rs.${acc.balance.toFixed(2)}`;
+        logConsole(msg); setStatus(true, msg); render();
+      });
+      document.getElementById("witBtn").addEventListener("click", () => {
+        const acc = accounts.get(document.getElementById("txAcc").value.trim());
+        const amt = parseFloat(document.getElementById("txAmt").value);
+        if (!acc) { logConsole("Account not found."); return setStatus(false, "Account not found."); }
+        if (isNaN(amt) || amt <= 0) { logConsole("Withdrawal amount must be positive."); return setStatus(false, "Withdrawal amount must be positive."); }
+        if (amt > acc.balance) { logConsole("Insufficient balance."); return setStatus(false, "Insufficient balance."); }
+        acc.balance -= amt;
+        const msg = `Withdrew Rs.${amt.toFixed(2)} | Remaining Balance: Rs.${acc.balance.toFixed(2)}`;
+        logConsole(msg); setStatus(true, msg); render();
+      });
+      document.getElementById("allBtn").addEventListener("click", () => {
+        if (!accounts.size) return logConsole("No accounts available.");
+        accounts.forEach(a => logConsole(`Acc No: ${a.accountNumber} | Holder: ${a.holderName} | Balance: Rs.${a.balance.toFixed(2)}`));
+      });
+      logConsole("=== BANKING SYSTEM ===");
+      accounts.forEach(a => logConsole(`Acc No: ${a.accountNumber} | Holder: ${a.holderName} | Balance: Rs.${a.balance.toFixed(2)}`));
+      render();
+    
+  </script>
+</body>
+</html>
